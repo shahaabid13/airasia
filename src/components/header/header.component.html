@@ -21,6 +21,15 @@
         <li class="nav-item">
           <a routerLink="/about" class="nav-link" routerLinkActive="active" (click)="closeNavbar()">About</a>
         </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">Explore</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/" fragment="destinations" (click)="closeNavbar()">Destinations</a></li>
+            <li><a class="dropdown-item" routerLink="/" fragment="fleet" (click)="closeNavbar()">Fleet</a></li>
+            <li><a class="dropdown-item" routerLink="/" fragment="why-us" (click)="closeNavbar()">Why travel with us</a></li>
+          </ul>
+        </li>
         <li class="nav-item">
           <a routerLink="/services" class="nav-link" routerLinkActive="active" (click)="closeNavbar()">Services</a>
         </li>

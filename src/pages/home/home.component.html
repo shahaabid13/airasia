@@ -6,37 +6,172 @@
     <h1 id="home-title">Find your own<br>Kashmir.</h1>
     <p class="home-hero-copy">From Srinagar’s lakefront to the mountain valleys, start with a local conversation and shape a trip around your dates.</p>
     <div class="home-hero-actions">
-      <a routerLink="/contact" class="hero-button hero-button--red">Plan my trip <span aria-hidden="true">→</span></a>
+      <a href="#trip-ideas" class="hero-button hero-button--red">Explore trip ideas <span aria-hidden="true">→</span></a>
+      <a routerLink="/contact" class="hero-button hero-button--light">Plan my trip</a>
       <a href="https://wa.me/919797000873?text=Hello%2C%20I%20would%20like%20to%20plan%20a%20Kashmir%20trip." target="_blank" rel="noreferrer" class="hero-button hero-button--light">WhatsApp us</a>
+    </div>
+    <div class="home-hero-points" aria-label="Trip planning highlights">
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Local trip planning</span>
+      <span><i class="fas fa-route" aria-hidden="true"></i> Flexible itineraries</span>
+      <span><i class="fas fa-comments" aria-hidden="true"></i> Talk directly with our team</span>
     </div>
   </div>
 </section>
 
 <!-- Info Section -->
 
-<section class="home-destinations" aria-labelledby="destinations-title">
+<section class="home-destinations" id="destinations" aria-labelledby="destinations-title">
   <header class="home-section-intro">
     <p class="page-kicker">A FEW PLACES TO BEGIN</p>
     <h2 id="destinations-title">Let the valley set the pace.</h2>
     <p>From lakeside mornings to open mountain meadows, find a corner of Kashmir that feels like yours.</p>
   </header>
-  <div class="destination-grid">
-    <a class="destination-tile destination-tile--feature" routerLink="/packages">
-      <img src="images/pahalgam.jpg" alt="Pine-covered mountains and river scenery in Pahalgam" loading="lazy" />
-      <span><strong>Pahalgam</strong><small>Riverside walks and pine valleys</small></span>
-    </a>
-    <a class="destination-tile" routerLink="/packages">
-      <img src="images/gulmarg-snow.jpg" alt="Snow-covered slopes in Gulmarg" loading="lazy" />
-      <span><strong>Gulmarg</strong><small>High meadows and mountain air</small></span>
-    </a>
-    <a class="destination-tile" routerLink="/packages">
-      <img src="images/gurez-2.jpg" alt="Mountain valley in Gurez" loading="lazy" />
-      <span><strong>Gurez Valley</strong><small>Wide horizons and quiet roads</small></span>
-    </a>
-    <a class="destination-tile" routerLink="/packages">
-      <img src="images/doodhpathri.jpg" alt="Green meadow in Doodhpathri" loading="lazy" />
-      <span><strong>Doodhpathri</strong><small>Meadows, streams and open sky</small></span>
-    </a>
+  <div class="destination-grid destination-grid--expanded">
+    <article class="destination-card" *ngFor="let destination of destinations; let i = index">
+      <a class="destination-photo" routerLink="/packages" [attr.aria-label]="'Explore trip ideas for ' + destination.name">
+        <img [src]="destination.image" [alt]="'Scenery for ' + destination.name" loading="lazy" />
+        <span class="destination-number">0{{ i + 1 }}</span>
+        <span class="destination-district">{{ destination.district }}</span>
+      </a>
+      <div class="destination-card-content">
+        <h3>{{ destination.name }}</h3>
+        <p>{{ destination.description }}</p>
+        <div class="destination-tags">
+          <span *ngFor="let highlight of destination.highlights">{{ highlight }}</span>
+        </div>
+        <a routerLink="/contact" [queryParams]="{ destination: destination.name }">Plan this visit <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="home-packages" id="trip-ideas" aria-labelledby="trip-ideas-title">
+  <div class="home-wide">
+    <header class="home-section-intro">
+      <p class="page-kicker">POPULAR TRIP IDEAS</p>
+      <h2 id="trip-ideas-title">A starting point, shaped around you.</h2>
+      <p>Choose an itinerary to see a sample plan. We can adjust the route, pace and stays to suit your dates and group.</p>
+    </header>
+    <div class="package-tabs" role="group" aria-label="Choose a trip idea">
+      <button *ngFor="let trip of packages; let i = index" type="button"
+        [attr.aria-pressed]="i === selectedPackageIndex" [class.is-active]="i === selectedPackageIndex"
+        (click)="selectPackage(i)">
+        <span>{{ trip.label }}</span><strong>{{ trip.name }}</strong><small>{{ trip.duration }}</small>
+      </button>
+    </div>
+    <article class="selected-package" aria-live="polite">
+      <div class="selected-package-copy">
+        <p class="page-kicker">{{ packages[selectedPackageIndex].duration }}</p>
+        <h3>{{ packages[selectedPackageIndex].name }}</h3>
+        <p>{{ packages[selectedPackageIndex].description }}</p>
+        <ul class="package-inclusions">
+          <li *ngFor="let inclusion of packages[selectedPackageIndex].inclusions"><i class="fas fa-check" aria-hidden="true"></i>{{ inclusion }}</li>
+        </ul>
+        <a class="hero-button hero-button--red" routerLink="/contact" [queryParams]="{ package: packages[selectedPackageIndex].name }">Enquire about this trip <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="itinerary-panel">
+        <div class="itinerary-heading"><span class="page-kicker">SAMPLE ROUTE</span><h4>Day-by-day outline</h4></div>
+        <ol>
+          <li *ngFor="let day of packages[selectedPackageIndex].itinerary; let i = index">
+            <span>{{ (i + 1).toString().padStart(2, '0') }}</span><p>{{ day }}</p>
+          </li>
+        </ol>
+        <p class="itinerary-note">Routes and inclusions are examples. Confirm availability and the final itinerary with our team.</p>
+      </div>
+    </article>
+    <div class="packages-more"><a routerLink="/packages">See all trip ideas <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="home-fleet" id="fleet" aria-labelledby="fleet-title">
+  <div class="home-wide">
+    <header class="home-section-intro">
+      <p class="page-kicker">GETTING AROUND</p>
+      <h2 id="fleet-title">Transport for your kind of trip.</h2>
+      <p>Vehicle availability depends on your dates and route. Tell us your group size and we’ll help check suitable options.</p>
+    </header>
+    <div class="fleet-grid">
+      <article class="fleet-card" *ngFor="let vehicle of fleet" [class.is-selected]="selectedVehicle === vehicle.name">
+        <div class="fleet-image"><img [src]="vehicle.image" [alt]="vehicle.name + ' travel vehicle'" loading="lazy" /><span>{{ vehicle.label }}</span></div>
+        <div class="fleet-copy"><h3>{{ vehicle.name }}</h3><p>{{ vehicle.description }}</p>
+          <button type="button" (click)="selectVehicle(vehicle.name)" [attr.aria-pressed]="selectedVehicle === vehicle.name">
+            {{ selectedVehicle === vehicle.name ? 'Selected' : 'Check availability' }} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+    </div>
+    <p class="fleet-selection">Selected: <strong>{{ selectedVehicle }}</strong> · <a routerLink="/contact" [queryParams]="{ vehicle: selectedVehicle }">Ask us about availability</a></p>
+  </div>
+</section>
+
+<section class="home-services" id="services" aria-labelledby="services-title">
+  <div class="home-wide">
+    <header class="home-section-intro">
+      <p class="page-kicker">TRAVEL SUPPORT</p>
+      <h2 id="services-title">The details, in one conversation.</h2>
+      <p>Tell us what you need help arranging. We’ll confirm what’s available for your trip.</p>
+    </header>
+    <div class="services-grid">
+      <article class="home-service-card" *ngFor="let service of services">
+        <span><i [class]="service.icon" aria-hidden="true"></i></span>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+    </div>
+    <div class="hotel-feature">
+      <img src="images/h1.jpg" alt="Accommodation in Kashmir" loading="lazy" />
+      <div><p class="page-kicker">STAY OPTIONS</p><h3>Find a stay that fits your journey.</h3>
+        <p>Ask us about hotel and guest-house options in Srinagar and nearby destinations, based on your dates and preferences.</p>
+        <a routerLink="/contact">Ask about accommodation <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-why" id="why-us" aria-labelledby="why-title">
+  <div class="home-wide why-layout">
+    <div class="why-intro">
+      <p class="page-kicker">WHY TRAVEL WITH US</p>
+      <h2 id="why-title">Local knowledge. Thoughtful planning.</h2>
+      <p>We’re a Srinagar-based travel team. Share what matters to you, and we’ll help put together a practical plan for your Kashmir visit.</p>
+      <a routerLink="/about">More about our team <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="why-points">
+      <article><span>01</span><div><h3>Plans shaped around your group</h3><p>Discuss your dates, travel pace and the places you want to see.</p></div></article>
+      <article><span>02</span><div><h3>One team for trip details</h3><p>Ask about transport, stays and sightseeing in one conversation.</p></div></article>
+      <article><span>03</span><div><h3>Clear details before you decide</h3><p>Confirm current availability, inclusions and pricing directly with us.</p></div></article>
+      <article><span>04</span><div><h3>Support while you plan</h3><p>Call or message with questions before finalising your arrangements.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="home-gallery" aria-labelledby="home-gallery-title">
+  <div class="home-wide">
+    <header class="home-section-intro">
+      <p class="page-kicker">FROM OUR PHOTO COLLECTION</p>
+      <h2 id="home-gallery-title">A little Kashmir inspiration.</h2>
+      <p>Photos shared with us, gathered in one place to help you start imagining your trip.</p>
+    </header>
+    <div class="whatsapp-gallery">
+      <figure *ngFor="let photo of galleryImages; let i = index">
+        <img [src]="'images/' + photo" [alt]="'Kashmir travel photo ' + (i + 1)" loading="lazy" />
+      </figure>
+    </div>
+    <div class="packages-more"><a routerLink="/gallery">Visit the full gallery <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="home-contact-strip" id="home-contact" aria-labelledby="home-contact-title">
+  <div class="home-wide contact-strip-inner">
+    <div><p class="page-kicker">LET’S TALK ABOUT YOUR TRIP</p><h2 id="home-contact-title">Tell us when you’re coming.</h2>
+      <p>Call us to discuss dates, destinations, stays and transport. We’ll help you work through the options.</p>
+      <a routerLink="/contact" class="hero-button hero-button--red">Plan your trip <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-phone-list" aria-label="Call our team">
+      <a *ngFor="let contact of contactNumbers" [href]="'tel:' + contact.tel">
+        <span>{{ contact.label }}</span><strong>{{ contact.display }}</strong><i class="fas fa-phone" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 </section>
 

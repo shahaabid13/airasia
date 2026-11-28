@@ -79,6 +79,9 @@ export class HomeComponent {
   ];
 
   services = [
+    { title: '24/7 travel service', description: 'Reach our team for trip coordination and support at any time during your journey.', icon: 'fas fa-headset' },
+    { title: 'Gondola ticketing', description: 'Ask us to help plan and check ticketing arrangements for the Gulmarg Gondola.', icon: 'fas fa-ticket-alt' },
+    { title: 'Airport pick-up and drop', description: 'Arrange an airport transfer to or from Srinagar as part of your travel plan.', icon: 'fas fa-plane-arrival' },
     { title: 'Hotel booking', description: 'Explore stay options across Srinagar and the valley.', icon: 'fas fa-hotel' },
     { title: 'Houseboat stays', description: 'Ask about houseboat options and experiences on Dal Lake.', icon: 'fas fa-water' },
     { title: 'Private cab and taxi', description: 'Plan transfers and sightseeing with local transport options.', icon: 'fas fa-car' },

@@ -6,14 +6,27 @@
   </header>
 
   <section class="gallery-category-grid" aria-label="Photo categories">
-    <a class="gallery-category" *ngFor="let cat of categories" [routerLink]="cat.route">
-      <img [src]="cat.img" [alt]="cat.name + ' in Kashmir'" loading="lazy" />
-      <span class="gallery-category-caption"><strong>{{ cat.name }}</strong><span>View collection →</span></span>
+    <a class="gallery-category" *ngFor="let cat of categories; let i = index" [routerLink]="cat.route">
+      <img [src]="cat.img" [alt]="cat.name + ' in Kashmir'" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+      <span class="gallery-category-caption"><strong>{{ cat.name }}</strong><span>{{ cat.description }}</span><b>View collection →</b></span>
     </a>
   </section>
 
+  <section class="gallery-recent" aria-labelledby="gallery-recent-title">
+    <header>
+      <p class="page-kicker">NEW PHOTOS</p>
+      <h2 id="gallery-recent-title">More moments from Kashmir.</h2>
+      <p>Recently added photos from your collection. Open the full collection to see them together.</p>
+    </header>
+    <div class="gallery-recent-grid">
+      <img *ngFor="let photo of recentPhotos; let i = index" [src]="photo" [alt]="'Recently added Kashmir travel photo ' + (i + 1)" loading="lazy" />
+    </div>
+    <a class="gallery-recent-link" routerLink="/gallery/travel-moments">View all recent photos <span aria-hidden="true">→</span></a>
+  </section>
+
   <section class="gallery-contact">
-    <p>Planning your own visit?</p>
+    <div><p class="page-kicker">READY TO VISIT?</p><h2>Let’s plan a trip around the places you love.</h2>
+      <p>Ask us about 24/7 travel service, airport transfers, accommodation and Gulmarg Gondola ticketing.</p></div>
     <a href="https://wa.me/919797000873" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Talk to our team</a>
   </section>
 </main>

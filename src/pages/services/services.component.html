@@ -1,9 +1,27 @@
 <main class="services-page">
   <header class="services-intro">
     <p class="page-kicker">HOW WE CAN HELP</p>
-    <h1>Good trips are made of good details.</h1>
-    <p>Practical local support, from the first route idea to the last day in the valley.</p>
+    <h1>Everything you need for a smoother Kashmir trip.</h1>
+    <p>From airport pick-up and Gondola ticketing to hotel bookings and local transport, talk to one team about the details.</p>
   </header>
+
+  <section class="service-priority-grid" aria-label="Featured travel services">
+    <article>
+      <span class="service-icon"><i class="fas fa-headset" aria-hidden="true"></i></span>
+      <div><p class="service-priority-label">AROUND THE CLOCK</p><h2>24/7 Travel Service</h2>
+        <p>Call or message our team for coordination and assistance throughout your journey.</p></div>
+    </article>
+    <article>
+      <span class="service-icon"><i class="fas fa-ticket-alt" aria-hidden="true"></i></span>
+      <div><p class="service-priority-label">GULMARG</p><h2>Gondola Ticketing</h2>
+        <p>Ask us to help plan Gondola tickets and check availability for your travel dates.</p></div>
+    </article>
+    <article>
+      <span class="service-icon"><i class="fas fa-plane-arrival" aria-hidden="true"></i></span>
+      <div><p class="service-priority-label">ARRIVAL &amp; DEPARTURE</p><h2>Airport Pick-up &amp; Drop</h2>
+        <p>Coordinate a transfer to or from Srinagar Airport as part of your itinerary.</p></div>
+    </article>
+  </section>
 
   <section class="services-grid" aria-label="Travel services">
     <article class="service-card" *ngFor="let service of services">
@@ -11,6 +29,20 @@
       <h2>{{ service.title }}</h2>
       <p>{{ service.desc }}</p>
     </article>
+  </section>
+
+  <section class="service-journey" aria-labelledby="service-journey-title">
+    <div class="service-journey-copy">
+      <p class="page-kicker">A LITTLE HELP AT EACH STEP</p>
+      <h2 id="service-journey-title">Arrive, explore, and travel with a plan.</h2>
+      <p>Share your travel dates and what you have in mind. We can help coordinate airport transfers, accommodation, sightseeing transport and selected experiences. Availability and arrangements are confirmed with you before booking.</p>
+      <a routerLink="/contact">Tell us what you need <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="service-journey-images">
+      <figure><img src="images/car1.jpg" alt="Vehicle for local transport and airport transfers" loading="lazy" /><figcaption>Airport transfers &amp; local transport</figcaption></figure>
+      <figure><img src="images/h1.jpg" alt="Accommodation in Kashmir" loading="lazy" /><figcaption>Hotel and houseboat stays</figcaption></figure>
+      <figure><img src="images/gulmarg-snow.jpg" alt="Mountain scenery in Gulmarg" loading="lazy" /><figcaption>Gulmarg outings &amp; Gondola planning</figcaption></figure>
+    </div>
   </section>
 
   <section class="services-contact">

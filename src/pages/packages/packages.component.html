@@ -2,30 +2,53 @@
   <section class="packages-intro">
     <p class="packages-kicker">KASHMIR, AT YOUR PACE</p>
     <h1>Find a trip that feels like yours.</h1>
-    <p>These itineraries are starting points. Tell us your dates and we’ll shape the details around your plans.</p>
+    <p>These trip ideas are starting points—not fixed itineraries. Tell us your dates, group size and interests, and we’ll discuss a practical plan with you.</p>
+  </section>
+
+  <section class="package-service-callout" aria-label="Trip planning support">
+    <span><i class="fas fa-headset" aria-hidden="true"></i></span>
+    <div><strong>Need help with the details?</strong><p>We offer 24/7 travel service, airport pick-up and drop, and Gondola ticketing assistance. Ask us about arrangements for your dates.</p></div>
+    <a routerLink="/contact">Plan with us <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="package-grid" aria-label="Kashmir trip ideas">
     <article class="package-card" *ngFor="let pkg of packages">
       <div class="package-image">
-        <img [src]="pkg.img" [alt]="pkg.name" />
+        <img [src]="pkg.img" [alt]="pkg.name + ' trip scenery'" loading="lazy" />
       </div>
       <div class="package-content">
-        <p class="package-meta"><span>{{ pkg.days }}</span><span>{{ pkg.persons }}</span></p>
+        <p class="package-meta"><span><i class="far fa-clock" aria-hidden="true"></i> {{ pkg.days }}</span><span><i class="fas fa-users" aria-hidden="true"></i> {{ pkg.persons }}</span></p>
         <h2>{{ pkg.name }}</h2>
         <p class="package-description">{{ pkg.desc }}</p>
-        <button class="package-inquire" type="button" (click)="whatsappNow()">
+        <ul class="package-highlights">
+          <li *ngFor="let highlight of pkg.highlights"><i class="fas fa-check" aria-hidden="true"></i>{{ highlight }}</li>
+        </ul>
+        <button class="package-inquire" type="button" (click)="whatsappNow(pkg.name)">
           Ask about this trip <span aria-hidden="true">→</span>
         </button>
       </div>
     </article>
   </section>
 
+  <section class="package-planning" aria-labelledby="package-planning-title">
+    <div class="package-planning-copy">
+      <p class="packages-kicker">MORE THAN A ROUTE</p>
+      <h2 id="package-planning-title">Plan your arrival, stays and days out.</h2>
+      <p>Build a trip around your travel dates. Ask about Srinagar Airport transfers, local sightseeing transport, accommodation and Gulmarg Gondola ticketing assistance.</p>
+      <a routerLink="/services">Explore travel services <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="package-planning-gallery">
+      <img src="images/car1.jpg" alt="Vehicle for local travel" loading="lazy" />
+      <img src="images/h1.jpg" alt="Accommodation in Kashmir" loading="lazy" />
+      <img src="images/gulmarg-snow.jpg" alt="Gulmarg mountain scenery" loading="lazy" />
+    </div>
+  </section>
+
   <section class="packages-contact">
     <div>
       <p class="packages-kicker">LET’S PLAN IT TOGETHER</p>
       <h2>Have dates in mind?</h2>
-      <p>Get in touch to discuss routes, stays and current arrangements.</p>
+      <p>Get in touch to discuss routes, stays, transfers and current arrangements. Final availability and prices are confirmed with you directly.</p>
     </div>
     <div class="packages-contact-actions">
       <a href="tel:+919797000873"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a>
